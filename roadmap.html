@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap — OpenGradient</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero { text-align:center; padding:60px 0 80px; border-bottom:1px solid var(--b2); margin-bottom:70px; }
+.tl-wrap { position:relative; padding-left:40px; }
+.tl-line { position:absolute; left:8px; top:0; bottom:0; width:2px; background:linear-gradient(180deg,var(--pl),var(--cl),var(--gl),var(--yl),var(--t3)); }
+.tl-item { position:relative; margin-bottom:40px; }
+.tl-dot { position:absolute; left:-40px; top:6px; width:18px; height:18px; border-radius:50%; border:2px solid; display:flex; align-items:center; justify-content:center; font-size:8px; }
+.tl-done .tl-dot { background:var(--gl); border-color:var(--gl); box-shadow:0 0 14px rgba(52,211,153,0.4); }
+.tl-done .tl-dot::after { content:'✓'; color:#000; font-size:9px; font-weight:800; }
+.tl-active .tl-dot { background:var(--yl); border-color:var(--yl); box-shadow:0 0 14px rgba(245,158,11,0.5); animation:ldp 2s infinite; }
+.tl-active .tl-dot::after { content:'⚡'; font-size:8px; }
+.tl-soon .tl-dot { background:transparent; border-color:var(--t3); }
+.tl-soon .tl-dot::after { content:'◎'; color:var(--t3); font-size:9px; }
+
+.tl-card { background:var(--b1); border:1px solid var(--b2); border-radius:18px; padding:28px 32px; transition:all .3s; }
+.tl-done .tl-card { border-left:3px solid var(--gl); }
+.tl-active .tl-card { border-left:3px solid var(--yl); background:rgba(245,158,11,0.04); }
+.tl-soon .tl-card { border-left:3px solid var(--t3); opacity:.75; }
+.tl-card:hover { border-color:var(--b3); transform:translateX(4px); }
+.tl-date { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:3px; margin-bottom:8px; }
+.tl-done .tl-date { color:var(--gl); }
+.tl-active .tl-date { color:var(--yl); }
+.tl-soon .tl-date { color:var(--t2); }
+.tl-title { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; color:var(--w); margin-bottom:10px; }
+.tl-desc { font-size:14px; color:var(--t1); line-height:1.8; margin-bottom:16px; }
+.tl-items-list { display:flex; flex-direction:column; gap:6px; }
+.tli { display:flex; align-items:center; gap:10px; font-size:12px; color:var(--t1); }
+.tli-dot { width:5px; height:5px; border-radius:50%; flex-shrink:0; }
+.tl-done .tli-dot { background:var(--gl); }
+.tl-active .tli-dot { background:var(--yl); }
+.tl-soon .tli-dot { background:var(--t3); }
+.tl-status-badge { display:inline-flex; align-items:center; gap:6px; padding:5px 14px; border-radius:20px; font-size:9px; font-weight:700; letter-spacing:2px; margin-top:14px; }
+
+.progress-section { background:var(--b1); border:1px solid var(--b2); border-radius:22px; padding:36px; margin-bottom:50px; }
+.progress-title { font-family:'Syne',sans-serif; font-size:18px; font-weight:700; color:var(--w); margin-bottom:24px; }
+.progress-items { display:flex; flex-direction:column; gap:16px; }
+.pi { display:flex; align-items:center; gap:16px; }
+.pi-label { font-size:12px; color:var(--t1); width:180px; flex-shrink:0; }
+.pi-bar-bg { flex:1; height:8px; background:var(--b2); border-radius:4px; overflow:hidden; }
+.pi-bar { height:100%; border-radius:4px; transition:width 1.2s cubic-bezier(.16,1,.3,1); width:0; }
+.pi-pct { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--t2); width:40px; text-align:right; flex-shrink:0; }
+</style>
+</head>
+<body>
+<div class="loader" id="loader"><div class="loader-logo">ROADMAP</div><div class="loader-bar"><div class="loader-fill" style="width:0"></div></div><div class="loader-pct" id="loaderPct">0%</div></div>
+<div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+<div class="grid-bg"></div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo"><div class="nav-hex">⬡</div>OPENGRADIENT</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="ecosystem.html">Ecosystem</a><a href="investors.html">Investors</a>
+    <a href="roadmap.html" class="active">Roadmap</a>
+    <a href="airdrop.html">Airdrop</a>
+  </div>
+  <a href="https://opengradient.ai" target="_blank" class="nav-cta">LAUNCH APP</a>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-hero reveal">
+    <div class="sec-label">// ROADMAP</div>
+    <div class="sec-title">From Seed to <em>Mainnet</em></div>
+    <div class="sec-sub" style="margin:0 auto">Every milestone OpenGradient has hit, what's happening right now, and what's coming in 2026 — the path to the most important AI blockchain launch.</div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-section reveal">
+    <div class="progress-title">Overall Progress to Mainnet</div>
+    <div class="progress-items">
+      <div class="pi"><div class="pi-label">Funding</div><div class="pi-bar-bg"><div class="pi-bar" data-w="100" style="background:linear-gradient(90deg,var(--pl),var(--p))"></div></div><div class="pi-pct">100%</div></div>
+      <div class="pi"><div class="pi-label">Testnet</div><div class="pi-bar-bg"><div class="pi-bar" data-w="100" style="background:linear-gradient(90deg,var(--cl),var(--c))"></div></div><div class="pi-pct">100%</div></div>
+      <div class="pi"><div class="pi-label">Core Products</div><div class="pi-bar-bg"><div class="pi-bar" data-w="80" style="background:linear-gradient(90deg,var(--gl),var(--g))"></div></div><div class="pi-pct">80%</div></div>
+      <div class="pi"><div class="pi-label">Community Growth</div><div class="pi-bar-bg"><div class="pi-bar" data-w="65" style="background:linear-gradient(90deg,var(--yl),var(--y))"></div></div><div class="pi-pct">65%</div></div>
+      <div class="pi"><div class="pi-label">Mainnet</div><div class="pi-bar-bg"><div class="pi-bar" data-w="20" style="background:linear-gradient(90deg,var(--ol),var(--o))"></div></div><div class="pi-pct">20%</div></div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="tl-wrap reveal">
+    <div class="tl-line"></div>
+
+    <div class="tl-item tl-done">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-date">OCTOBER 2024</div>
+        <div class="tl-title">$8.5M Seed Round Closed</div>
+        <div class="tl-desc">OpenGradient closed its seed round led by a16z CSX with participation from Coinbase Ventures, Balaji Srinivasan, Illia Polosukhin, Sandeep Nailwal, and SV Angel. This was one of the most high-profile AI x crypto seed rounds of 2024.</div>
+        <div class="tl-items-list">
+          <div class="tli"><div class="tli-dot"></div>$8.5M raised from world-class investors</div>
+          <div class="tli"><div class="tli-dot"></div>a16z CSX led the round</div>
+          <div class="tli"><div class="tli-dot"></div>Coinbase Ventures joined as strategic investor</div>
+          <div class="tli"><div class="tli-dot"></div>Illia Polosukhin (Transformer co-author) invested</div>
+        </div>
+        <div class="tl-status-badge" style="background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.25);color:var(--gl)">✓ COMPLETED</div>
+      </div>
+    </div>
+
+    <div class="tl-item tl-done">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-date">Q4 2024</div>
+        <div class="tl-title">Team Building & Architecture</div>
+        <div class="tl-desc">OpenGradient assembled its core engineering team and finalized the technical architecture for verifiable AI inference on-chain, including TEE integration design and blockchain consensus mechanism.</div>
+        <div class="tl-items-list">
+          <div class="tli"><div class="tli-dot"></div>Core engineering team hired</div>
+          <div class="tli"><div class="tli-dot"></div>TEE architecture finalized (Intel TDX)</div>
+          <div class="tli"><div class="tli-dot"></div>Blockchain consensus design completed</div>
+          <div class="tli"><div class="tli-dot"></div>Initial SDK design and planning</div>
+        </div>
+        <div class="tl-status-badge" style="background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.25);color:var(--gl)">✓ COMPLETED</div>
+      </div>
+    </div>
+
+    <div class="tl-item tl-done">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-date">Q1–Q2 2025</div>
+        <div class="tl-title">Python SDK + MemSync Launch</div>
+        <div class="tl-desc">OpenGradient released the Python SDK — allowing developers to pip install opengradient and start building verifiable AI apps. MemSync, the portable on-chain AI memory protocol, was also launched during this period.</div>
+        <div class="tl-items-list">
+          <div class="tli"><div class="tli-dot"></div>Python SDK published to PyPI</div>
+          <div class="tli"><div class="tli-dot"></div>GPT-4o, Llama 3, Mistral 7B supported</div>
+          <div class="tli"><div class="tli-dot"></div>MemSync protocol live on testnet</div>
+          <div class="tli"><div class="tli-dot"></div>docs.opengradient.ai launched</div>
+        </div>
+        <div class="tl-status-badge" style="background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.25);color:var(--gl)">✓ COMPLETED</div>
+      </div>
+    </div>
+
+    <div class="tl-item tl-done">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-date">OCTOBER 1, 2025</div>
+        <div class="tl-title">Nova Testnet Live 🚀</div>
+        <div class="tl-desc">Nova Testnet officially launched — the world's first blockchain for verifiable AI inference. Every AI computation on Nova runs inside Intel TDX TEEs and is recorded on-chain with cryptographic proof. BitQuant and Digital Twins also launched around this period.</div>
+        <div class="tl-items-list">
+          <div class="tli"><div class="tli-dot"></div>Nova Testnet live — Oct 1, 2025</div>
+          <div class="tli"><div class="tli-dot"></div>First verifiable AI inference on-chain</div>
+          <div class="tli"><div class="tli-dot"></div>BitQuant DeFi AI agent launched</div>
+          <div class="tli"><div class="tli-dot"></div>Digital Twins via twin.fun launched</div>
+          <div class="tli"><div class="tli-dot"></div>Public block explorer available</div>
+        </div>
+        <div class="tl-status-badge" style="background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.25);color:var(--gl)">✓ COMPLETED</div>
+      </div>
+    </div>
+
+    <div class="tl-item tl-active">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-date">NOW — Q1/Q2 2026</div>
+        <div class="tl-title">⚡ Community Phase — YOU ARE HERE</div>
+        <div class="tl-desc">The most important phase for community members. OG Discord members, builders, and contributors are earning XP, building tools, posting on X, and positioning themselves for the $OPG airdrop. This is the window to establish yourself as an OG community member.</div>
+        <div class="tl-items-list">
+          <div class="tli"><div class="tli-dot"></div>OG Role program active on Discord</div>
+          <div class="tli"><div class="tli-dot"></div>Weekly Notion contribution submissions open</div>
+          <div class="tli"><div class="tli-dot"></div>Community builders creating tools and apps</div>
+          <div class="tli"><div class="tli-dot"></div>X content creation and community education</div>
+          <div class="tli"><div class="tli-dot"></div>Testnet expanding with more validators</div>
+        </div>
+        <div class="tl-status-badge" style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);color:var(--yl)">⚡ IN PROGRESS</div>
+      </div>
+    </div>
+
+    <div class="tl-item tl-soon">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-date">Q2–Q3 2026</div>
+        <div class="tl-title">Mainnet Launch + $OPG TGE</div>
+        <div class="tl-desc">The OpenGradient Mainnet launches with full production-grade verifiable AI inference. The $OPG Token Generation Event (TGE) follows, with airdrop distribution to eligible community members, early contributors, and builders who have demonstrated value to the ecosystem.</div>
+        <div class="tl-items-list">
+          <div class="tli"><div class="tli-dot"></div>Full mainnet launch with production TEE infrastructure</div>
+          <div class="tli"><div class="tli-dot"></div>$OPG TGE — token generation event</div>
+          <div class="tli"><div class="tli-dot"></div>Airdrop for OG Discord members and builders</div>
+          <div class="tli"><div class="tli-dot"></div>$OPG listed on exchanges</div>
+          <div class="tli"><div class="tli-dot"></div>Staking and governance go live</div>
+        </div>
+        <div class="tl-status-badge" style="background:rgba(148,163,184,0.08);border:1px solid rgba(148,163,184,0.15);color:var(--t1)">◎ COMING 2026</div>
+      </div>
+    </div>
+
+    <div class="tl-item tl-soon">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-date">2026+</div>
+        <div class="tl-title">Full Ecosystem Expansion</div>
+        <div class="tl-desc">Post-mainnet, OpenGradient expands with cross-chain bridges, third-party integrations, a full developer ecosystem, and becoming the standard infrastructure for verifiable AI across Web3 and beyond.</div>
+        <div class="tl-items-list">
+          <div class="tli"><div class="tli-dot"></div>Cross-chain bridge to Ethereum, Solana</div>
+          <div class="tli"><div class="tli-dot"></div>Third-party DeFi protocol integrations</div>
+          <div class="tli"><div class="tli-dot"></div>Enterprise verifiable AI products</div>
+          <div class="tli"><div class="tli-dot"></div>Full DAO governance via $OPG holders</div>
+        </div>
+        <div class="tl-status-badge" style="background:rgba(148,163,184,0.08);border:1px solid rgba(148,163,184,0.15);color:var(--t1)">◎ FUTURE</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="index.html">Home</a><a href="ecosystem.html">Ecosystem</a><a href="investors.html">Investors</a><a href="roadmap.html">Roadmap</a><a href="airdrop.html">Airdrop</a><a href="https://discord.gg/dnhEPFHyE" target="_blank">Discord</a><a href="https://twitter.com/OpenGradient" target="_blank">Twitter</a>
+    </div>
+    <div class="built-by">BUILT BY <span>@SAIFULBRO7</span></div>
+  </div>
+</footer>
+<script>
+let pct=0;const pctEl=document.getElementById('loaderPct');const iv=setInterval(()=>{pct+=Math.random()*9;if(pct>=100){pct=100;clearInterval(iv);setTimeout(()=>{document.getElementById('loader').classList.add('hidden')},300)}pctEl.textContent=Math.floor(pct)+'%'},55);
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>50));
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+// Progress bars
+const pobs=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){document.querySelectorAll('.pi-bar').forEach(b=>{b.style.width=b.dataset.w+'%'});pobs.disconnect()}},{threshold:.2});
+pobs.observe(document.querySelector('.progress-section'));
+</script>
+</body>
+</html>

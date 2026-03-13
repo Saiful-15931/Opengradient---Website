@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investors — OpenGradient</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero { text-align:center; padding:60px 0 80px; border-bottom:1px solid var(--b2); margin-bottom:70px; }
+.funding-banner { background:linear-gradient(135deg,rgba(124,58,237,0.1),rgba(6,182,212,0.08)); border:1px solid rgba(124,58,237,0.2); border-radius:24px; padding:40px; text-align:center; margin-bottom:60px; position:relative; overflow:hidden; }
+.funding-banner::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--pl),var(--cl),transparent); }
+.funding-amount { font-family:'Syne',sans-serif; font-size:clamp(48px,8vw,80px); font-weight:800; background:linear-gradient(135deg,var(--pl),var(--cl)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1; margin-bottom:10px; }
+.funding-label { font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:4px; color:var(--t1); margin-bottom:20px; }
+.funding-meta { display:flex; gap:32px; justify-content:center; flex-wrap:wrap; }
+.fm { text-align:center; }
+.fm-val { font-family:'Syne',sans-serif; font-size:18px; font-weight:700; color:var(--w); }
+.fm-lbl { font-size:10px; color:var(--t2); letter-spacing:2px; margin-top:3px; }
+
+.investors-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-bottom:60px; }
+.inv-card { border-radius:22px; padding:34px; position:relative; overflow:hidden; transition:all .3s; }
+.inv-card:hover { transform:translateY(-5px); }
+.inv-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; }
+.inv-header { display:flex; align-items:center; gap:18px; margin-bottom:20px; }
+.inv-logo { width:64px; height:64px; border-radius:18px; display:flex; align-items:center; justify-content:center; font-size:28px; flex-shrink:0; }
+.inv-meta { flex:1; }
+.inv-name { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; color:var(--w); margin-bottom:4px; }
+.inv-type { font-size:10px; letter-spacing:2px; font-weight:700; }
+.inv-role { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:20px; font-size:9px; font-weight:700; letter-spacing:2px; margin-top:6px; }
+.inv-desc { font-size:14px; color:var(--t1); line-height:1.8; margin-bottom:18px; }
+.inv-facts { display:flex; flex-direction:column; gap:8px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.06); }
+.inf { display:flex; align-items:center; gap:10px; font-size:12px; color:var(--t1); }
+.inf-dot { width:5px; height:5px; border-radius:50%; flex-shrink:0; }
+
+/* Card themes */
+.inv-a16z { background:linear-gradient(145deg,rgba(124,58,237,0.1),rgba(2,1,10,.95)); border:1px solid rgba(124,58,237,0.25); }
+.inv-a16z::before { background:linear-gradient(90deg,transparent,var(--pl),transparent); }
+.inv-coinbase { background:linear-gradient(145deg,rgba(6,182,212,0.1),rgba(2,1,10,.95)); border:1px solid rgba(6,182,212,0.22); }
+.inv-coinbase::before { background:linear-gradient(90deg,transparent,var(--cl),transparent); }
+.inv-balaji { background:linear-gradient(145deg,rgba(245,158,11,0.08),rgba(2,1,10,.95)); border:1px solid rgba(245,158,11,0.2); }
+.inv-balaji::before { background:linear-gradient(90deg,transparent,var(--yl),transparent); }
+.inv-illia { background:linear-gradient(145deg,rgba(16,185,129,0.08),rgba(2,1,10,.95)); border:1px solid rgba(16,185,129,0.2); }
+.inv-illia::before { background:linear-gradient(90deg,transparent,var(--gl),transparent); }
+.inv-sandeep { background:linear-gradient(145deg,rgba(139,92,246,0.08),rgba(2,1,10,.95)); border:1px solid rgba(139,92,246,0.2); }
+.inv-sandeep::before { background:linear-gradient(90deg,transparent,var(--pl),transparent); }
+.inv-svangel { background:linear-gradient(145deg,rgba(249,115,22,0.08),rgba(2,1,10,.95)); border:1px solid rgba(249,115,22,0.2); }
+.inv-svangel::before { background:linear-gradient(90deg,transparent,var(--ol),transparent); }
+
+.why-backed { background:linear-gradient(135deg,rgba(16,185,129,0.06),rgba(6,182,212,0.04)); border:1px solid rgba(16,185,129,0.15); border-radius:22px; padding:40px; margin-top:20px; }
+.wb-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:28px; }
+.wb-item { text-align:center; padding:20px; }
+.wb-icon { font-size:28px; margin-bottom:12px; }
+.wb-title { font-family:'Syne',sans-serif; font-size:13px; font-weight:700; color:var(--w); margin-bottom:6px; }
+.wb-desc { font-size:11px; color:var(--t2); line-height:1.6; }
+
+@media(max-width:900px) { .investors-grid{grid-template-columns:1fr} .wb-grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="loader" id="loader"><div class="loader-logo">INVESTORS</div><div class="loader-bar"><div class="loader-fill" style="width:0"></div></div><div class="loader-pct" id="loaderPct">0%</div></div>
+<div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+<div class="grid-bg"></div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo"><div class="nav-hex">⬡</div>OPENGRADIENT</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="ecosystem.html">Ecosystem</a>
+    <a href="investors.html" class="active">Investors</a>
+    <a href="roadmap.html">Roadmap</a><a href="airdrop.html">Airdrop</a>
+  </div>
+  <a href="https://opengradient.ai" target="_blank" class="nav-cta">LAUNCH APP</a>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-hero reveal">
+    <div class="sec-label">// INVESTORS</div>
+    <div class="sec-title">Backed by the <em>World's Best</em></div>
+    <div class="sec-sub" style="margin:0 auto">OpenGradient raised $8.5M from the most respected names in crypto and AI — a16z, Coinbase Ventures, Balaji Srinivasan, and the co-author of the Transformer paper.</div>
+  </div>
+
+  <!-- FUNDING BANNER -->
+  <div class="funding-banner reveal">
+    <div class="funding-amount">$8.5M</div>
+    <div class="funding-label">SEED ROUND // OCTOBER 2024</div>
+    <div class="funding-meta">
+      <div class="fm"><div class="fm-val" style="color:var(--pl)">6+</div><div class="fm-lbl">INVESTORS</div></div>
+      <div class="fm"><div class="fm-val" style="color:var(--cl)">Seed</div><div class="fm-lbl">ROUND TYPE</div></div>
+      <div class="fm"><div class="fm-val" style="color:var(--gl)">Oct 2024</div><div class="fm-lbl">CLOSE DATE</div></div>
+      <div class="fm"><div class="fm-val" style="color:var(--yl)">a16z</div><div class="fm-lbl">LEAD</div></div>
+    </div>
+  </div>
+
+  <!-- INVESTORS GRID -->
+  <div class="investors-grid">
+
+    <div class="inv-card inv-a16z reveal">
+      <div class="inv-header">
+        <div class="inv-logo" style="background:rgba(124,58,237,0.2);box-shadow:0 0 20px rgba(124,58,237,0.2)">🏛️</div>
+        <div class="inv-meta">
+          <div class="inv-name">a16z CSX</div>
+          <div class="inv-type" style="color:var(--pl)">ANDREESSEN HOROWITZ</div>
+          <div class="inv-role" style="background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.3);color:var(--pl)">⭐ LEAD INVESTOR</div>
+        </div>
+      </div>
+      <div class="inv-desc">Andreessen Horowitz's crypto startup accelerator fund — the most prestigious name in Web3 investing. a16z CSX led OpenGradient's $8.5M seed round, a signal of the highest confidence in the project's vision and team. a16z has previously backed Coinbase, Uniswap, OpenSea, and dozens of foundational crypto projects.</div>
+      <div class="inv-facts">
+        <div class="inf"><div class="inf-dot" style="background:var(--pl)"></div>Led the $8.5M seed round — October 2024</div>
+        <div class="inf"><div class="inf-dot" style="background:var(--pl)"></div>Portfolio includes Coinbase, Uniswap, OpenSea</div>
+        <div class="inf"><div class="inf-dot" style="background:var(--pl)"></div>CSX = Crypto Startup Accelerator program</div>
+        <div class="inf"><div class="inf-dot" style="background:var(--pl)"></div>Manages $7.6B+ in crypto assets</div>
+      </div>
+    </div>
+
+    <div class="inv-card inv-coinbase reveal">
+      <div class="inv-header">
+        <div class="inv-logo" style="background:rgba(6,182,212,0.2);box-shadow:0 0 20px rgba(6,182,212,0.2)">🔵</div>
+        <div class="inv-meta">
+          <div class="inv-name">Coinbase Ventures</div>
+          <div class="inv-type" style="color:var(--cl)">STRATEGIC INVESTOR</div>
+          <div class="inv-role" style="background:rgba(6,182,212,0.12);border:1px solid rgba(6,182,212,0.25);color:var(--cl)">💎 STRATEGIC</div>
+        </div>
+      </div>
+      <div class="inv-desc">The investment arm of Coinbase — the world's largest publicly traded crypto exchange. Coinbase Ventures' participation in OpenGradient's seed round provides not just capital, but strategic access to millions of crypto users, exchange infrastructure, and institutional credibility. A Coinbase backing is one of the strongest signals in Web3.</div>
+      <div class="inv-facts">
+        <div class="inf"><div class="inf-dot" style="background:var(--cl)"></div>World's largest publicly traded crypto exchange</div>
+        <div class="inf"><div class="inf-dot" style="background:var(--cl)"></div>110M+ verified users globally</div>
+        <div class="inf"><div class="inf-dot" style="background:var(--cl)"></div>Portfolio: Uniswap, Compound, Optimism, Base</div>
+        <div class="inf"><div class="inf-dot" style="background:var(--cl)"></div>Strategic distribution partnership potential</div>
+      </div>
+    </div>
+
+    <div class="inv-card inv-balaji reveal">
+      <div class="inv-header">
+        <div class="inv-logo" style="background:rgba(245,158,11,0.2);box-shadow:0 0 20px rgba(245,158,11,0.15)">⚡</div>
+        <div class="inv-meta">
+          <div class="inv-name">Balaji Srinivasan</div>
+          <div class="inv-type" style="color:var(--yl)">ANGEL INVESTOR</div>
+          <div class="inv-role" style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);color:var(--yl)">🔮 ANGEL</div>
+        </div>
+      </div>
+      <div class="inv-desc">One of the most influential thinkers in crypto and technology. Balaji Srinivasan served as CTO of Coinbase and General Partner at a16z before becoming an independent investor and author. He is known for predicting major tech and crypto trends years before they happen. His investment in OpenGradient validates the verifiable AI thesis at the highest level.</div>
+      <div class="inv-facts">
+        <div class="inf"><div class="inf-dot" style="background:var(--yl)"></div>Former CTO of Coinbase</div>
+        <div class="inf"><div class="inf-dot" style="background:var(--yl)"></div>Former General Partner at a16z</div>
+        <div class="inf"><div class="inf-dot" style="background:var(--yl)"></div>Author of "The Network State"</div>
+        <div class="inf"><div class="inf-dot" style="background:var(--yl)"></div>Early backer of Bitcoin, Ethereum, and Solana</div>
+      </div>
+    </div>
+
+    <div class="inv-card inv-illia reveal">
+      <div class="inv-header">
+        <div class="inv-logo" style="background:rgba(16,185,129,0.2);box-shadow:0 0 20px rgba(16,185,129,0.15)">🧬</div>
+        <div class="inv-meta">
+          <div class="inv-name">Illia Polosukhin</div>
+          <div class="inv-type" style="color:var(--gl)">ANGEL INVESTOR // ADVISOR</div>
+          <div class="inv-role" style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);color:var(--gl)">🤖 AI PIONEER</div>
+        </div>
+      </div>
+      <div class="inv-desc">Co-author of "Attention Is All You Need" — the 2017 Transformer paper that invented the architecture behind GPT-4, Claude, Gemini, and virtually every modern AI model. Illia is also the co-founder of NEAR Protocol. His involvement with OpenGradient is a direct validation from the person who literally created the foundation of modern AI.</div>
+      <div class="inv-facts">
+        <div class="inf"><div class="inf-dot" style="background:var(--gl)"></div>Co-author of the Transformer paper (2017)</div>
+        <div class="inf"><div class="inf-dot" style="background:var(--gl)"></div>Co-founder of NEAR Protocol</div>
+        <div class="inf"><div class="inf-dot" style="background:var(--gl)"></div>His paper birthed GPT, Claude, Gemini, Llama</div>
+        <div class="inf"><div class="inf-dot" style="background:var(--gl)"></div>Bridges AI research and blockchain at OpenGradient</div>
+      </div>
+    </div>
+
+    <div class="inv-card inv-sandeep reveal">
+      <div class="inv-header">
+        <div class="inv-logo" style="background:rgba(139,92,246,0.2);box-shadow:0 0 20px rgba(139,92,246,0.15)">🔷</div>
+        <div class="inv-meta">
+          <div class="inv-name">Sandeep Nailwal</div>
+          <div class="inv-type" style="color:var(--pl)">ANGEL INVESTOR</div>
+          <div class="inv-role" style="background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.25);color:var(--pl)">🔷 ANGEL</div>
+        </div>
+      </div>
+      <div class="inv-desc">Co-founder of Polygon, one of the most widely used Ethereum scaling solutions with billions in TVL and millions of users. Sandeep's angel investment in OpenGradient brings deep L2/blockchain infrastructure expertise and access to the Polygon ecosystem. A builder investing in builders.</div>
+      <div class="inv-facts">
+        <div class="inf"><div class="inf-dot" style="background:var(--pl)"></div>Co-founder of Polygon (formerly Matic)</div>
+        <div class="inf"><div class="inf-dot" style="background:var(--pl)"></div>Polygon processes millions of daily transactions</div>
+        <div class="inf"><div class="inf-dot" style="background:var(--pl)"></div>Brings L2 scaling expertise to OpenGradient</div>
+        <div class="inf"><div class="inf-dot" style="background:var(--pl)"></div>Deep connections in DeFi and Web3 ecosystem</div>
+      </div>
+    </div>
+
+    <div class="inv-card inv-svangel reveal">
+      <div class="inv-header">
+        <div class="inv-logo" style="background:rgba(249,115,22,0.2);box-shadow:0 0 20px rgba(249,115,22,0.15)">⭐</div>
+        <div class="inv-meta">
+          <div class="inv-name">SV Angel</div>
+          <div class="inv-type" style="color:var(--ol)">SEED FUND</div>
+          <div class="inv-role" style="background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.25);color:var(--ol)">💫 INVESTOR</div>
+        </div>
+      </div>
+      <div class="inv-desc">Silicon Valley's legendary seed fund, founded by Ron Conway — the "Godfather of Silicon Valley." SV Angel has backed Google, Facebook, Twitter, Airbnb, Pinterest, and hundreds of the most successful tech companies ever built. Their involvement in OpenGradient's seed round connects the project to Silicon Valley's deepest networks.</div>
+      <div class="inv-facts">
+        <div class="inf"><div class="inf-dot" style="background:var(--ol)"></div>Founded by Ron Conway — "Godfather of SV"</div>
+        <div class="inf"><div class="inf-dot" style="background:var(--ol)"></div>Early investor in Google, Facebook, Twitter</div>
+        <div class="inf"><div class="inf-dot" style="background:var(--ol)"></div>500+ portfolio companies across tech and crypto</div>
+        <div class="inf"><div class="inf-dot" style="background:var(--ol)"></div>Deep Silicon Valley network and mentorship</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- WHY THESE INVESTORS MATTER -->
+  <div class="why-backed reveal">
+    <div class="sec-label">// WHY THIS MATTERS</div>
+    <div class="sec-title" style="font-size:clamp(24px,3vw,36px)">What This Investor Lineup Signals</div>
+    <div class="wb-grid">
+      <div class="wb-item">
+        <div class="wb-icon">🏆</div>
+        <div class="wb-title">Best-in-Class Validation</div>
+        <div class="wb-desc">a16z + Coinbase Ventures in the same round is rare. It means OpenGradient cleared the highest bar in crypto venture capital.</div>
+      </div>
+      <div class="wb-item">
+        <div class="wb-icon">🧠</div>
+        <div class="wb-title">AI + Crypto Convergence</div>
+        <div class="wb-desc">Illia Polosukhin — the man who invented the Transformer — backing a verifiable AI blockchain is the ultimate thesis validation.</div>
+      </div>
+      <div class="wb-item">
+        <div class="wb-icon">🌐</div>
+        <div class="wb-title">Distribution Power</div>
+        <div class="wb-desc">Coinbase's 110M users, Polygon's ecosystem, and SV Angel's network give OpenGradient unmatched distribution potential at mainnet.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="index.html">Home</a><a href="ecosystem.html">Ecosystem</a><a href="investors.html">Investors</a><a href="roadmap.html">Roadmap</a><a href="airdrop.html">Airdrop</a><a href="https://discord.gg/dnhEPFHyE" target="_blank">Discord</a><a href="https://twitter.com/OpenGradient" target="_blank">Twitter</a>
+    </div>
+    <div class="built-by">BUILT BY <span>@SAIFULBRO7</span></div>
+  </div>
+</footer>
+<script>
+let pct=0;const pctEl=document.getElementById('loaderPct');const iv=setInterval(()=>{pct+=Math.random()*9;if(pct>=100){pct=100;clearInterval(iv);setTimeout(()=>{document.getElementById('loader').classList.add('hidden')},300)}pctEl.textContent=Math.floor(pct)+'%'},55);
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>50));
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

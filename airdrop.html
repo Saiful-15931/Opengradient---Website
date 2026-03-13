@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airdrop Simulator — OpenGradient</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero { text-align:center; padding:60px 0 80px; border-bottom:1px solid var(--b2); margin-bottom:70px; }
+.sim-layout { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-bottom:60px; }
+.sim-form { background:var(--b1); border:1px solid var(--b2); border-radius:22px; padding:36px; }
+.sim-form-title { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; color:var(--w); margin-bottom:6px; }
+.sim-form-sub { font-size:13px; color:var(--t2); margin-bottom:32px; }
+.input-group { margin-bottom:22px; }
+.input-label { font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:3px; color:var(--t2); margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; }
+.input-label span { color:var(--pl); font-size:11px; }
+.sim-input { width:100%; background:rgba(255,255,255,0.04); border:1px solid var(--b3); border-radius:10px; padding:12px 16px; color:var(--w); font-family:'JetBrains Mono',monospace; font-size:14px; outline:none; transition:border-color .3s; }
+.sim-input:focus { border-color:rgba(124,58,237,0.5); box-shadow:0 0 0 3px rgba(124,58,237,0.06); }
+.sim-input::placeholder { color:var(--t3); }
+.slider-wrap { margin-top:8px; }
+.sim-slider { width:100%; -webkit-appearance:none; height:4px; background:var(--b2); border-radius:2px; outline:none; }
+.sim-slider::-webkit-slider-thumb { -webkit-appearance:none; width:18px; height:18px; border-radius:50%; background:linear-gradient(135deg,var(--p),var(--c)); cursor:pointer; box-shadow:0 0 10px rgba(124,58,237,0.4); }
+.slider-labels { display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--t3); margin-top:4px; }
+.sim-btn { width:100%; padding:15px; border-radius:12px; background:linear-gradient(135deg,var(--p),var(--c)); border:none; cursor:pointer; font-family:'Syne',sans-serif; font-size:13px; font-weight:700; letter-spacing:2px; color:white; margin-top:8px; transition:all .2s; box-shadow:0 0 20px rgba(124,58,237,0.2); }
+.sim-btn:hover { transform:translateY(-2px); box-shadow:0 0 35px rgba(124,58,237,0.4); }
+
+.result-box { background:var(--b1); border:1px solid var(--b2); border-radius:22px; padding:36px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:500px; text-align:center; position:relative; overflow:hidden; }
+.result-placeholder { display:flex; flex-direction:column; align-items:center; gap:12px; opacity:.4; }
+.rp-icon { font-size:52px; }
+.rp-text { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:3px; color:var(--t2); }
+.result-inner { display:none; width:100%; }
+.result-inner.show { display:block; animation:resultIn .5s ease; }
+@keyframes resultIn { from{opacity:0;transform:scale(.95)} to{opacity:1;transform:scale(1)} }
+.result-tier-badge { display:inline-flex; align-items:center; gap:8px; padding:8px 20px; border-radius:24px; font-family:'Syne',sans-serif; font-size:13px; font-weight:700; letter-spacing:2px; margin-bottom:20px; }
+.result-amount { font-family:'Syne',sans-serif; font-size:clamp(40px,6vw,68px); font-weight:800; background:linear-gradient(135deg,var(--pl),var(--cl)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1; margin-bottom:4px; }
+.result-token-label { font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--gl); margin-bottom:28px; }
+.score-bars { width:100%; display:flex; flex-direction:column; gap:12px; margin-bottom:28px; text-align:left; }
+.sb-row { display:flex; align-items:center; gap:12px; }
+.sb-lbl { font-size:11px; color:var(--t1); width:90px; flex-shrink:0; text-align:right; }
+.sb-bg { flex:1; height:7px; background:var(--b2); border-radius:4px; overflow:hidden; }
+.sb-fill { height:100%; border-radius:4px; transition:width 1.2s cubic-bezier(.16,1,.3,1); width:0; }
+.sb-val { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--t2); width:50px; flex-shrink:0; }
+.result-actions { display:flex; gap:10px; width:100%; }
+.share-btn { flex:1; padding:11px; border-radius:10px; background:linear-gradient(135deg,var(--p),var(--c)); border:none; cursor:pointer; font-family:'Syne',sans-serif; font-size:11px; font-weight:700; letter-spacing:2px; color:white; transition:all .2s; }
+.share-btn:hover { transform:translateY(-1px); }
+.discord-btn { flex:1; padding:11px; border-radius:10px; background:transparent; border:1px solid var(--b3); cursor:pointer; font-family:'Syne',sans-serif; font-size:11px; font-weight:700; letter-spacing:2px; color:var(--w); transition:all .2s; text-decoration:none; display:flex; align-items:center; justify-content:center; }
+.discord-btn:hover { border-color:var(--pl); background:var(--ps); }
+.coins-wrap { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.coin-p { position:absolute; font-size:18px; animation:coinAnim 1.4s ease forwards; }
+@keyframes coinAnim { 0%{transform:translate(var(--sx),var(--sy)) scale(0) rotate(0);opacity:1} 100%{transform:translate(var(--ex),var(--ey)) scale(1) rotate(var(--rot));opacity:0} }
+
+/* HOW TO QUALIFY */
+.qualify-section { margin-top:20px; }
+.qualify-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:40px; }
+.qcard { background:var(--b1); border:1px solid var(--b2); border-radius:18px; padding:24px; transition:all .3s; }
+.qcard:hover { border-color:var(--b3); transform:translateY(-3px); }
+.qcard-icon { font-size:28px; margin-bottom:14px; }
+.qcard-title { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:var(--w); margin-bottom:6px; }
+.qcard-pts { font-family:'JetBrains Mono',monospace; font-size:12px; margin-bottom:10px; }
+.qcard-desc { font-size:12px; color:var(--t2); line-height:1.6; }
+
+@media(max-width:900px) { .sim-layout{grid-template-columns:1fr} .qualify-grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="loader" id="loader"><div class="loader-logo">AIRDROP</div><div class="loader-bar"><div class="loader-fill" style="width:0"></div></div><div class="loader-pct" id="loaderPct">0%</div></div>
+<div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+<div class="grid-bg"></div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo"><div class="nav-hex">⬡</div>OPENGRADIENT</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="ecosystem.html">Ecosystem</a><a href="investors.html">Investors</a><a href="roadmap.html">Roadmap</a>
+    <a href="airdrop.html" class="active">Airdrop</a>
+  </div>
+  <a href="https://opengradient.ai" target="_blank" class="nav-cta">LAUNCH APP</a>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-hero reveal">
+    <div class="sec-label">// $OPG AIRDROP SIMULATOR</div>
+    <div class="sec-title">Estimate Your <em>$OPG</em> Allocation</div>
+    <div class="sec-sub" style="margin:0 auto">Not financial advice — just a fun simulator to see how your contributions stack up. The more you build, post, and engage, the better your position for the TGE.</div>
+  </div>
+
+  <div class="sim-layout reveal">
+    <div class="sim-form">
+      <div class="sim-form-title">Your Contributions</div>
+      <div class="sim-form-sub">Fill in everything you've done for OpenGradient</div>
+
+      <div class="input-group">
+        <div class="input-label">// DISCORD LEVEL <span id="sv-discord">1</span></div>
+        <div class="slider-wrap">
+          <input type="range" class="sim-slider" id="sl-discord" min="1" max="100" value="1" oninput="document.getElementById('sv-discord').textContent=this.value">
+          <div class="slider-labels"><span>Lvl 1</span><span>OG Role = 45+</span><span>Lvl 100</span></div>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="input-label">// X POSTS ABOUT OPENGRADIENT</div>
+        <input type="number" class="sim-input" id="si-posts" placeholder="e.g. 5" min="0">
+      </div>
+
+      <div class="input-group">
+        <div class="input-label">// COMMUNITY BUILDS (WEBSITES/TOOLS)</div>
+        <input type="number" class="sim-input" id="si-builds" placeholder="e.g. 3" min="0">
+      </div>
+
+      <div class="input-group">
+        <div class="input-label">// WEEKLY NOTION SUBMISSIONS</div>
+        <input type="number" class="sim-input" id="si-notions" placeholder="e.g. 4" min="0">
+      </div>
+
+      <div class="input-group">
+        <div class="input-label">// TESTNET TRANSACTIONS</div>
+        <input type="number" class="sim-input" id="si-txs" placeholder="e.g. 50" min="0">
+      </div>
+
+      <div class="input-group">
+        <div class="input-label">// ART / DESIGN CONTRIBUTIONS</div>
+        <input type="number" class="sim-input" id="si-art" placeholder="e.g. 2" min="0">
+      </div>
+
+      <button class="sim-btn" onclick="simulate()">⚡ SIMULATE MY $OPG</button>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="result-placeholder" id="resultPlaceholder">
+        <div class="rp-icon">🪙</div>
+        <div class="rp-text">AWAITING INPUT</div>
+      </div>
+      <div class="result-inner" id="resultInner">
+        <div class="result-tier-badge" id="rTierBadge"></div>
+        <div class="result-amount" id="rAmount">0</div>
+        <div class="result-token-label">$OPG — Estimated Allocation</div>
+        <div class="score-bars">
+          <div class="sb-row"><div class="sb-lbl">Discord</div><div class="sb-bg"><div class="sb-fill" id="sb1" style="background:linear-gradient(90deg,var(--p),var(--pl))"></div></div><div class="sb-val" id="sv1">0</div></div>
+          <div class="sb-row"><div class="sb-lbl">X Posts</div><div class="sb-bg"><div class="sb-fill" id="sb2" style="background:linear-gradient(90deg,var(--c),var(--cl))"></div></div><div class="sb-val" id="sv2">0</div></div>
+          <div class="sb-row"><div class="sb-lbl">Builds</div><div class="sb-bg"><div class="sb-fill" id="sb3" style="background:linear-gradient(90deg,var(--g),var(--gl))"></div></div><div class="sb-val" id="sv3">0</div></div>
+          <div class="sb-row"><div class="sb-lbl">Notion</div><div class="sb-bg"><div class="sb-fill" id="sb4" style="background:linear-gradient(90deg,var(--y),var(--yl))"></div></div><div class="sb-val" id="sv4">0</div></div>
+          <div class="sb-row"><div class="sb-lbl">Testnet</div><div class="sb-bg"><div class="sb-fill" id="sb5" style="background:linear-gradient(90deg,var(--o),var(--ol))"></div></div><div class="sb-val" id="sv5">0</div></div>
+          <div class="sb-row"><div class="sb-lbl">Art</div><div class="sb-bg"><div class="sb-fill" id="sb6" style="background:linear-gradient(90deg,var(--pk),#f9a8d4)"></div></div><div class="sb-val" id="sv6">0</div></div>
+        </div>
+        <div class="result-actions">
+          <button class="share-btn" onclick="shareResult()">📤 SHARE ON X</button>
+          <a href="https://discord.gg/dnhEPFHyE" target="_blank" class="discord-btn">💬 JOIN DISCORD</a>
+        </div>
+      </div>
+      <div class="coins-wrap" id="coinsWrap"></div>
+    </div>
+  </div>
+
+  <!-- HOW TO QUALIFY -->
+  <div class="qualify-section reveal">
+    <div class="sec-label">// HOW TO QUALIFY</div>
+    <div class="sec-title">Ways to Earn $OPG Allocation</div>
+    <div class="qualify-grid">
+      <div class="qcard" style="border-top:2px solid var(--pl)">
+        <div class="qcard-icon">💬</div>
+        <div class="qcard-title">Discord Activity</div>
+        <div class="qcard-pts" style="color:var(--pl)">Up to 10,000 pts</div>
+        <div class="qcard-desc">Reach Discord Level 45 to earn the OG Role. Stay active, help members, participate in events. Level 45+ = highest Discord allocation tier.</div>
+      </div>
+      <div class="qcard" style="border-top:2px solid var(--cl)">
+        <div class="qcard-icon">🔨</div>
+        <div class="qcard-title">Community Builds</div>
+        <div class="qcard-pts" style="color:var(--cl)">Up to 15,000 pts</div>
+        <div class="qcard-desc">Build tools, websites, or apps using the OpenGradient SDK. Open a Discord ticket and tag @SheTalksCrypto. Builders get the highest allocation priority.</div>
+      </div>
+      <div class="qcard" style="border-top:2px solid var(--gl)">
+        <div class="qcard-icon">🐦</div>
+        <div class="qcard-title">X / Twitter Content</div>
+        <div class="qcard-pts" style="color:var(--gl)">Up to 6,000 pts</div>
+        <div class="qcard-desc">Post educational content about OpenGradient on X. Tag @OpenGradient. Quality matters more than quantity — threads and explainers score highest.</div>
+      </div>
+      <div class="qcard" style="border-top:2px solid var(--yl)">
+        <div class="qcard-icon">📋</div>
+        <div class="qcard-title">Weekly Notion</div>
+        <div class="qcard-pts" style="color:var(--yl)">Up to 8,000 pts</div>
+        <div class="qcard-desc">Submit your weekly Notion contribution form. Document everything — builds, posts, Discord activity. Submit every week without missing.</div>
+      </div>
+      <div class="qcard" style="border-top:2px solid var(--ol)">
+        <div class="qcard-icon">⛓️</div>
+        <div class="qcard-title">Testnet Activity</div>
+        <div class="qcard-pts" style="color:var(--ol)">Up to 5,000 pts</div>
+        <div class="qcard-desc">Make transactions on Nova Testnet. Use the SDK to run verifiable inferences. Deploy smart contracts. Active testnet users signal real commitment.</div>
+      </div>
+      <div class="qcard" style="border-top:2px solid var(--pk)">
+        <div class="qcard-icon">🎨</div>
+        <div class="qcard-title">Art & Design</div>
+        <div class="qcard-pts" style="color:var(--pk)">Up to 4,000 pts</div>
+        <div class="qcard-desc">Create fan art, memes, infographics, or design assets for OpenGradient. Post on X and Discord. Creative content spreads the message and earns allocation.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="index.html">Home</a><a href="ecosystem.html">Ecosystem</a><a href="investors.html">Investors</a><a href="roadmap.html">Roadmap</a><a href="airdrop.html">Airdrop</a><a href="https://discord.gg/dnhEPFHyE" target="_blank">Discord</a><a href="https://twitter.com/OpenGradient" target="_blank">Twitter</a>
+    </div>
+    <div class="built-by">BUILT BY <span>@SAIFULBRO7</span></div>
+  </div>
+</footer>
+
+<script>
+let pct=0;const pctEl=document.getElementById('loaderPct');const iv=setInterval(()=>{pct+=Math.random()*9;if(pct>=100){pct=100;clearInterval(iv);setTimeout(()=>{document.getElementById('loader').classList.add('hidden')},300)}pctEl.textContent=Math.floor(pct)+'%'},55);
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>50));
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+let lastAmount=0;
+
+function simulate(){
+  const discord=parseInt(document.getElementById('sl-discord').value)||0;
+  const posts=parseInt(document.getElementById('si-posts').value)||0;
+  const builds=parseInt(document.getElementById('si-builds').value)||0;
+  const notions=parseInt(document.getElementById('si-notions').value)||0;
+  const txs=parseInt(document.getElementById('si-txs').value)||0;
+  const art=parseInt(document.getElementById('si-art').value)||0;
+
+  const dScore=Math.min(discord*100,10000);
+  const pScore=Math.min(posts*200,6000);
+  const bScore=Math.min(builds*2000,15000);
+  const nScore=Math.min(notions*500,8000);
+  const tScore=Math.min(txs*50,5000);
+  const aScore=Math.min(art*500,4000);
+  const total=dScore+pScore+bScore+nScore+tScore+aScore;
+  const estimate=Math.floor(total*0.9);
+  lastAmount=estimate;
+
+  let tier,tColor,tBg;
+  if(total>=30000){tier='🏆 OG GIGABRAIN';tColor='#fbbf24';tBg='rgba(251,191,36,0.12)'}
+  else if(total>=18000){tier='💎 DIAMOND HANDS';tColor='#a78bfa';tBg='rgba(167,139,250,0.12)'}
+  else if(total>=9000){tier='🔥 ELITE BUILDER';tColor='#22d3ee';tBg='rgba(34,211,238,0.12)'}
+  else if(total>=4000){tier='⚡ ACTIVE BUILDER';tColor='#34d399';tBg='rgba(52,211,153,0.12)'}
+  else if(total>=1000){tier='🌱 CONTRIBUTOR';tColor='#94a3b8';tBg='rgba(148,163,184,0.1)'}
+  else{tier='👋 EARLY EXPLORER';tColor='#64748b';tBg='rgba(100,116,139,0.1)'}
+
+  document.getElementById('resultPlaceholder').style.display='none';
+  const ri=document.getElementById('resultInner');
+  ri.classList.add('show');
+
+  const tb=document.getElementById('rTierBadge');
+  tb.textContent=tier;
+  tb.style.cssText=`background:${tBg};border:1px solid ${tColor}40;color:${tColor}`;
+
+  let n=0;
+  const countIv=setInterval(()=>{n=Math.min(n+estimate/50,estimate);document.getElementById('rAmount').textContent=Math.floor(n).toLocaleString();if(n>=estimate)clearInterval(countIv)},20);
+
+  const maxS=Math.max(dScore,pScore,bScore,nScore,tScore,aScore,1);
+  setTimeout(()=>{
+    document.getElementById('sb1').style.width=dScore/maxS*100+'%';document.getElementById('sv1').textContent=dScore;
+    document.getElementById('sb2').style.width=pScore/maxS*100+'%';document.getElementById('sv2').textContent=pScore;
+    document.getElementById('sb3').style.width=bScore/maxS*100+'%';document.getElementById('sv3').textContent=bScore;
+    document.getElementById('sb4').style.width=nScore/maxS*100+'%';document.getElementById('sv4').textContent=nScore;
+    document.getElementById('sb5').style.width=tScore/maxS*100+'%';document.getElementById('sv5').textContent=tScore;
+    document.getElementById('sb6').style.width=aScore/maxS*100+'%';document.getElementById('sv6').textContent=aScore;
+  },100);
+
+  if(estimate>500){
+    const cw=document.getElementById('coinsWrap');cw.innerHTML='';
+    for(let i=0;i<16;i++){
+      const c=document.createElement('div');c.className='coin-p';
+      const sx=Math.random()*100+'%',sy=Math.random()*100+'%';
+      const angle=Math.random()*Math.PI*2,dist=80+Math.random()*120;
+      const ex=`calc(${sx} + ${Math.cos(angle)*dist}px)`,ey=`calc(${sy} + ${Math.sin(angle)*dist}px)`;
+      c.style.cssText=`left:${sx};top:${sy};--sx:0px;--sy:0px;--ex:${Math.cos(angle)*dist}px;--ey:${Math.sin(angle)*dist}px;--rot:${Math.random()*720}deg;animation-delay:${i*0.05}s`;
+      c.textContent='🪙';cw.appendChild(c);
+      setTimeout(()=>c.remove(),1800);
+    }
+  }
+}
+
+function shareResult(){
+  const t=document.getElementById('rTierBadge').textContent;
+  const a=document.getElementById('rAmount').textContent;
+  const text=`Just simulated my $OPG airdrop on @OpenGradient!\n\n${t}\n💰 ~${a} $OPG estimated\n\nTGE 2026 — early builders win 👀\n\nCheck yours 👇\n#OpenGradient #OPG #VerifiableAI #Web3`;
+  window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text),'_blank');
+}
+</script>
+</body>
+</html>

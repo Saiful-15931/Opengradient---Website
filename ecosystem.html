@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecosystem — OpenGradient</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero { text-align:center; padding:60px 0 80px; border-bottom:1px solid var(--b2); margin-bottom:70px; }
+.products-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-bottom:60px; }
+.prod-card { border-radius:22px; padding:34px; position:relative; overflow:hidden; transition:all .3s; }
+.prod-card:hover { transform:translateY(-5px); }
+.prod-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:20px; }
+.prod-icon { width:56px; height:56px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0; }
+.prod-badges { display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
+.prod-name { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; color:var(--w); margin-bottom:8px; }
+.prod-tagline { font-size:13px; color:var(--t1); margin-bottom:16px; font-style:italic; }
+.prod-desc { font-size:14px; color:var(--t1); line-height:1.8; margin-bottom:20px; }
+.prod-features { display:flex; flex-direction:column; gap:8px; margin-bottom:24px; }
+.pf { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--t1); }
+.pf::before { content:'✓'; color:var(--gl); font-weight:700; flex-shrink:0; }
+.prod-footer { display:flex; align-items:center; justify-content:space-between; padding-top:20px; border-top:1px solid rgba(255,255,255,0.06); }
+.prod-link { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:2px; text-decoration:none; display:flex; align-items:center; gap:6px; transition:gap .2s; }
+.prod-link:hover { gap:10px; }
+.prod-tech { display:flex; gap:6px; flex-wrap:wrap; }
+.tech-tag { font-size:9px; padding:3px 9px; border-radius:6px; background:var(--b2); color:var(--t2); border:1px solid var(--b2); }
+
+/* Purple - Nova */
+.card-nova { background:linear-gradient(145deg,rgba(124,58,237,0.1),rgba(2,1,10,0.95)); border:1px solid rgba(124,58,237,0.25); }
+.card-nova:hover { box-shadow:0 16px 50px rgba(124,58,237,0.12); border-color:rgba(124,58,237,0.4); }
+/* Cyan - MemSync */
+.card-memsync { background:linear-gradient(145deg,rgba(6,182,212,0.1),rgba(2,1,10,0.95)); border:1px solid rgba(6,182,212,0.22); }
+.card-memsync:hover { box-shadow:0 16px 50px rgba(6,182,212,0.1); border-color:rgba(6,182,212,0.4); }
+/* Green - BitQuant */
+.card-bitquant { background:linear-gradient(145deg,rgba(16,185,129,0.1),rgba(2,1,10,0.95)); border:1px solid rgba(16,185,129,0.22); }
+.card-bitquant:hover { box-shadow:0 16px 50px rgba(16,185,129,0.1); border-color:rgba(16,185,129,0.4); }
+/* Orange - SDK */
+.card-sdk { background:linear-gradient(145deg,rgba(249,115,22,0.1),rgba(2,1,10,0.95)); border:1px solid rgba(249,115,22,0.22); }
+.card-sdk:hover { box-shadow:0 16px 50px rgba(249,115,22,0.1); border-color:rgba(249,115,22,0.4); }
+/* Pink - Digital Twins */
+.card-twins { background:linear-gradient(145deg,rgba(236,72,153,0.1),rgba(2,1,10,0.95)); border:1px solid rgba(236,72,153,0.22); }
+.card-twins:hover { box-shadow:0 16px 50px rgba(236,72,153,0.1); border-color:rgba(236,72,153,0.4); }
+/* Yellow - OPG */
+.card-opg { background:linear-gradient(145deg,rgba(245,158,11,0.08),rgba(2,1,10,0.95)); border:1px solid rgba(245,158,11,0.2); }
+.card-opg:hover { box-shadow:0 16px 50px rgba(245,158,11,0.1); border-color:rgba(245,158,11,0.35); }
+
+.full-width { grid-column:1/-1; }
+
+/* HOW IT WORKS */
+.how-section { margin-top:80px; padding-top:60px; border-top:1px solid var(--b2); }
+.steps { display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:50px; position:relative; }
+.steps::before { content:''; position:absolute; top:28px; left:12.5%; right:12.5%; height:1px; background:linear-gradient(90deg,var(--p),var(--c),var(--g)); z-index:0; }
+.step { text-align:center; padding:0 16px; position:relative; z-index:1; }
+.step-num { width:56px; height:56px; border-radius:50%; background:var(--bg); border:2px solid; display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-size:18px; font-weight:800; color:var(--w); margin:0 auto 16px; }
+.step:nth-child(1) .step-num { border-color:var(--pl); box-shadow:0 0 16px rgba(124,58,237,0.3); }
+.step:nth-child(2) .step-num { border-color:var(--cl); box-shadow:0 0 16px rgba(6,182,212,0.3); }
+.step:nth-child(3) .step-num { border-color:var(--gl); box-shadow:0 0 16px rgba(16,185,129,0.3); }
+.step:nth-child(4) .step-num { border-color:var(--yl); box-shadow:0 0 16px rgba(245,158,11,0.3); }
+.step-title { font-family:'Syne',sans-serif; font-size:14px; font-weight:700; color:var(--w); margin-bottom:8px; }
+.step-desc { font-size:12px; color:var(--t2); line-height:1.6; }
+
+@media(max-width:900px) { .products-grid{grid-template-columns:1fr} .steps{grid-template-columns:repeat(2,1fr)} .steps::before{display:none} }
+</style>
+</head>
+<body>
+<div class="loader" id="loader"><div class="loader-logo">ECOSYSTEM</div><div class="loader-bar"><div class="loader-fill" style="width:0"></div></div><div class="loader-pct" id="loaderPct">0%</div></div>
+<div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+<div class="grid-bg"></div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo"><div class="nav-hex">⬡</div>OPENGRADIENT</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="ecosystem.html" class="active">Ecosystem</a>
+    <a href="investors.html">Investors</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="airdrop.html">Airdrop</a>
+  </div>
+  <a href="https://opengradient.ai" target="_blank" class="nav-cta">LAUNCH APP</a>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-hero reveal">
+    <div class="sec-label">// ECOSYSTEM</div>
+    <div class="sec-title">Everything Built on <em>OpenGradient</em></div>
+    <div class="sec-sub" style="margin:0 auto">From portable AI memory to DeFi agents — every product on OpenGradient is verifiable, trustless, and user-owned.</div>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- NOVA TESTNET -->
+    <div class="prod-card card-nova reveal">
+      <div class="prod-header">
+        <div class="prod-icon" style="background:rgba(124,58,237,0.2);box-shadow:0 0 20px rgba(124,58,237,0.2)">⬡</div>
+        <div class="prod-badges"><span class="badge badge-live"><span class="live-dot"></span>LIVE</span><span style="font-size:9px;color:var(--t2);letter-spacing:1px">BLOCKCHAIN</span></div>
+      </div>
+      <div class="prod-name">Nova Testnet</div>
+      <div class="prod-tagline">"The world's first verifiable AI blockchain"</div>
+      <div class="prod-desc">Nova Testnet is OpenGradient's live blockchain network for verifiable AI inference. Every AI computation is executed inside a Trusted Execution Environment (TEE) and recorded on-chain with cryptographic proof — making AI outputs mathematically verifiable for the first time.</div>
+      <div class="prod-features">
+        <div class="pf">TEE-secured inference with Intel TDX hardware</div>
+        <div class="pf">Every inference generates unique on-chain TX hash</div>
+        <div class="pf">NVIDIA H100 confidential GPU support</div>
+        <div class="pf">Public block explorer available</div>
+        <div class="pf">Launched October 1, 2025</div>
+      </div>
+      <div class="prod-footer">
+        <a href="https://nova.opengradient.ai" target="_blank" class="prod-link" style="color:var(--pl)">EXPLORE NOVA →</a>
+        <div class="prod-tech"><span class="tech-tag">L1 Blockchain</span><span class="tech-tag">TEE</span><span class="tech-tag">Intel TDX</span></div>
+      </div>
+    </div>
+
+    <!-- MEMSYNC -->
+    <div class="prod-card card-memsync reveal">
+      <div class="prod-header">
+        <div class="prod-icon" style="background:rgba(6,182,212,0.2);box-shadow:0 0 20px rgba(6,182,212,0.2)">🧠</div>
+        <div class="prod-badges"><span class="badge badge-live"><span class="live-dot"></span>LIVE</span><span style="font-size:9px;color:var(--t2);letter-spacing:1px">MEMORY LAYER</span></div>
+      </div>
+      <div class="prod-name">MemSync</div>
+      <div class="prod-tagline">"Your AI memory, owned by you — forever"</div>
+      <div class="prod-desc">MemSync is OpenGradient's portable on-chain AI memory protocol. Your AI preferences, conversation history, and context are stored on-chain — not inside a company's servers. Use your AI memory across any app that integrates MemSync, because you own it.</div>
+      <div class="prod-features">
+        <div class="pf">Portable across all OpenGradient-integrated apps</div>
+        <div class="pf">User-owned — stored on-chain, not on company servers</div>
+        <div class="pf">Cryptographically secured and tamper-proof</div>
+        <div class="pf">Works with all supported AI models</div>
+        <div class="pf">Privacy-first design with TEE protection</div>
+      </div>
+      <div class="prod-footer">
+        <a href="https://opengradient.ai" target="_blank" class="prod-link" style="color:var(--cl)">EXPLORE MEMSYNC →</a>
+        <div class="prod-tech"><span class="tech-tag">On-Chain</span><span class="tech-tag">Privacy</span><span class="tech-tag">Cross-App</span></div>
+      </div>
+    </div>
+
+    <!-- BITQUANT -->
+    <div class="prod-card card-bitquant reveal">
+      <div class="prod-header">
+        <div class="prod-icon" style="background:rgba(16,185,129,0.2);box-shadow:0 0 20px rgba(16,185,129,0.2)">📈</div>
+        <div class="prod-badges"><span class="badge badge-live"><span class="live-dot"></span>LIVE</span><span style="font-size:9px;color:var(--t2);letter-spacing:1px">DEFI AI</span></div>
+      </div>
+      <div class="prod-name">BitQuant</div>
+      <div class="prod-tagline">"AI trading signals you can actually verify"</div>
+      <div class="prod-desc">BitQuant is OpenGradient's AI-powered DeFi trading agent. Every trading recommendation and market analysis is backed by on-chain proof — no black box, no blind trust. BitQuant runs inside TEEs, meaning its signals are mathematically verified before they reach you.</div>
+      <div class="prod-features">
+        <div class="pf">AI trading signals with verifiable on-chain proof</div>
+        <div class="pf">Runs inside TEE — signals cannot be manipulated</div>
+        <div class="pf">Every recommendation has a TX hash receipt</div>
+        <div class="pf">Integrated with OpenGradient's inference layer</div>
+        <div class="pf">Designed for DeFi protocols and traders</div>
+      </div>
+      <div class="prod-footer">
+        <a href="https://opengradient.ai" target="_blank" class="prod-link" style="color:var(--gl)">EXPLORE BITQUANT →</a>
+        <div class="prod-tech"><span class="tech-tag">DeFi</span><span class="tech-tag">AI Agent</span><span class="tech-tag">Verifiable</span></div>
+      </div>
+    </div>
+
+    <!-- PYTHON SDK -->
+    <div class="prod-card card-sdk reveal">
+      <div class="prod-header">
+        <div class="prod-icon" style="background:rgba(249,115,22,0.2);box-shadow:0 0 20px rgba(249,115,22,0.2)">🐍</div>
+        <div class="prod-badges"><span class="badge badge-live"><span class="live-dot"></span>LIVE</span><span style="font-size:9px;color:var(--t2);letter-spacing:1px">SDK</span></div>
+      </div>
+      <div class="prod-name">Python SDK</div>
+      <div class="prod-tagline">"Build verifiable AI apps in 3 lines of code"</div>
+      <div class="prod-desc">The OpenGradient Python SDK is your gateway to building verifiable AI applications. Install with pip, call any supported model (GPT-4o, Llama 3, Mistral 7B), and every response comes with a TX hash as cryptographic proof of correct execution.</div>
+      <div class="prod-features">
+        <div class="pf">pip install opengradient — instant setup</div>
+        <div class="pf">Supports GPT-4o, Llama 3 8B, Mistral 7B</div>
+        <div class="pf">Every response includes tx_hash + model output</div>
+        <div class="pf">Open source — full transparency</div>
+        <div class="pf">Comprehensive docs at docs.opengradient.ai</div>
+      </div>
+      <div class="prod-footer">
+        <a href="https://pypi.org/project/opengradient/" target="_blank" class="prod-link" style="color:var(--ol)">INSTALL SDK →</a>
+        <div class="prod-tech"><span class="tech-tag">Python</span><span class="tech-tag">Open Source</span><span class="tech-tag">Multi-Model</span></div>
+      </div>
+    </div>
+
+    <!-- DIGITAL TWINS -->
+    <div class="prod-card card-twins reveal">
+      <div class="prod-header">
+        <div class="prod-icon" style="background:rgba(236,72,153,0.2);box-shadow:0 0 20px rgba(236,72,153,0.2)">🎭</div>
+        <div class="prod-badges"><span class="badge badge-live"><span class="live-dot"></span>LIVE</span><span style="font-size:9px;color:var(--t2);letter-spacing:1px">AI IDENTITY</span></div>
+      </div>
+      <div class="prod-name">Digital Twins</div>
+      <div class="prod-tagline">"Create your verifiable AI twin on-chain"</div>
+      <div class="prod-desc">Digital Twins lets you create an AI version of yourself — your personality, knowledge, and communication style — stored and verified on-chain. Built on OpenGradient's infrastructure via twin.fun, every interaction with your twin is TEE-secured and cryptographically provable.</div>
+      <div class="prod-features">
+        <div class="pf">Create your AI twin at twin.fun</div>
+        <div class="pf">Personality and knowledge stored on-chain</div>
+        <div class="pf">TEE-verified interactions</div>
+        <div class="pf">Built on OpenGradient's MemSync protocol</div>
+        <div class="pf">Verifiable identity for the AI age</div>
+      </div>
+      <div class="prod-footer">
+        <a href="https://twin.fun" target="_blank" class="prod-link" style="color:var(--pk)">EXPLORE TWINS →</a>
+        <div class="prod-tech"><span class="tech-tag">AI Identity</span><span class="tech-tag">On-Chain</span><span class="tech-tag">twin.fun</span></div>
+      </div>
+    </div>
+
+    <!-- $OPG TOKEN -->
+    <div class="prod-card card-opg reveal">
+      <div class="prod-header">
+        <div class="prod-icon" style="background:rgba(245,158,11,0.2);box-shadow:0 0 20px rgba(245,158,11,0.15)">🪙</div>
+        <div class="prod-badges"><span class="badge badge-soon">◎ TGE 2026</span><span style="font-size:9px;color:var(--t2);letter-spacing:1px">TOKEN</span></div>
+      </div>
+      <div class="prod-name">$OPG Token</div>
+      <div class="prod-tagline">"The fuel of the verifiable AI economy"</div>
+      <div class="prod-desc">$OPG is the native utility token of the OpenGradient network. It powers inference fees, staking, and on-chain governance. TGE is targeted for 2026 post-mainnet launch. Early community members, builders, and contributors are best positioned for allocation.</div>
+      <div class="prod-features">
+        <div class="pf">Powers all AI inference fees on the network</div>
+        <div class="pf">Staking rewards for network participants</div>
+        <div class="pf">Governance — vote on protocol upgrades</div>
+        <div class="pf">Airdrop for OG Discord members and builders</div>
+        <div class="pf">TGE targeted for 2026 post-mainnet</div>
+      </div>
+      <div class="prod-footer">
+        <a href="airdrop.html" class="prod-link" style="color:var(--yl)">SIMULATE AIRDROP →</a>
+        <div class="prod-tech"><span class="tech-tag">Utility</span><span class="tech-tag">Governance</span><span class="tech-tag">Staking</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="how-section reveal">
+    <div class="sec-label">// HOW IT WORKS</div>
+    <div class="sec-title">Verifiable AI in 4 Steps</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">You Send a Prompt</div>
+        <div class="step-desc">Your request is sent to the OpenGradient network via SDK or app interface.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">TEE Executes</div>
+        <div class="step-desc">The AI model runs inside an Intel TDX secure enclave — isolated, tamper-proof hardware.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">Hardware Signs</div>
+        <div class="step-desc">The TEE cryptographically signs the output — generating an attestation report.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-title">On-Chain Proof</div>
+        <div class="step-desc">The proof is recorded on Nova Testnet as a TX hash — immutable, forever verifiable.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="index.html">Home</a><a href="ecosystem.html">Ecosystem</a><a href="investors.html">Investors</a><a href="roadmap.html">Roadmap</a><a href="airdrop.html">Airdrop</a><a href="https://discord.gg/dnhEPFHyE" target="_blank">Discord</a><a href="https://twitter.com/OpenGradient" target="_blank">Twitter</a><a href="https://docs.opengradient.ai" target="_blank">Docs</a>
+    </div>
+    <div class="built-by">BUILT BY <span>@SAIFULBRO7</span></div>
+  </div>
+</footer>
+
+<script>
+let pct=0;const pctEl=document.getElementById('loaderPct');const iv=setInterval(()=>{pct+=Math.random()*9;if(pct>=100){pct=100;clearInterval(iv);setTimeout(()=>{document.getElementById('loader').classList.add('hidden')},300)}pctEl.textContent=Math.floor(pct)+'%'},55);
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>50));
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
